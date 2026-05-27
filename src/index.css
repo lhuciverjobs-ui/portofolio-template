@@ -1,0 +1,602 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  --bg-color: #050505;
+  --sidebar-bg: #0c0c0c;
+  --card-bg: rgba(18, 18, 18, 0.5);
+  --border-color: rgba(255, 255, 255, 0.04);
+  --border-radius: 18px;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #808080;
+  
+  --accent-white: #ffffff;
+  --accent-silver: #d4d4d4;
+  --accent-gray: #737373;
+  
+  --transition-speed: 0.3s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  
+  /* Stark Cyber Grid Background Pattern */
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Sidebar Styling - stark black and white style */
+.sidebar {
+  width: 360px;
+  background-color: var(--sidebar-bg);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid var(--border-color);
+  
+  /* Delicate dark grey gradient */
+  background-image: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.015) 0%, transparent 70%);
+}
+
+/* Squircle Glowing Logo Emblem with spinning stark white gradient border */
+.logo-container {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(135deg, #0e0e0e 0%, #030303 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.logo-container::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent 30%, #ffffff 50%, transparent 70%);
+  animation: rotate-logo 6s linear infinite;
+  z-index: 1;
+}
+
+.logo-container::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: #080808;
+  border-radius: 14px;
+  z-index: 2;
+}
+
+.logo-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  z-index: 3;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes rotate-logo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sidebar h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(120deg, #ffffff 40%, #808080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.profile-description {
+  margin-bottom: 36px;
+}
+
+.profile-description p {
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.profile-description strong {
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.01);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(6px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.02);
+}
+
+.sidebar-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  
+  /* Stark dark grey background glows */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.015) 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.01) 0%, transparent 60%);
+}
+
+/* Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(180px, auto);
+  gap: 20px;
+  width: 100%;
+}
+
+/* Squircle Glassmorphism Monochrome Card Styling */
+.bento-card {
+  background: rgba(18, 18, 18, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  
+  /* Grayscale default variables */
+  --accent-color: var(--accent-silver);
+  --glow-rgb: 255, 255, 255;
+}
+
+/* Cybernetic Stark White Accent bar on left of cards */
+.bento-card::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 3px;
+  height: 24px;
+  background: var(--accent-color, var(--accent-silver));
+  border-radius: 0 4px 4px 0;
+  transition: height 0.3s ease;
+}
+
+.bento-card:hover::before {
+  height: 48px;
+}
+
+.bento-card:hover {
+  transform: translateY(-6px) scale(1.003);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.7), 
+    0 0 30px rgba(var(--glow-rgb, 255, 255, 255), 0.03);
+}
+
+/* Card Sizes */
+.col-span-1 { grid-column: span 1; }
+.col-span-2 { grid-column: span 2; }
+.col-span-3 { grid-column: span 3; }
+.col-span-4 { grid-column: span 4; }
+
+.row-span-1 { grid-row: span 1; }
+.row-span-2 { grid-row: span 2; }
+
+/* Bento Cards Stark Color Indicators */
+.bento-card.project-card:nth-child(1) {
+  --accent-color: #ffffff;
+}
+.bento-card.spotlight-card {
+  --accent-color: #e5e5e5;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.bento-card:nth-child(3) {
+  --accent-color: #d4d4d4;
+}
+.bento-card:nth-child(4) {
+  --accent-color: #a3a3a3;
+}
+.bento-card.skills-card {
+  --accent-color: #ffffff;
+}
+
+/* Cards Inner Content */
+.project-title {
+  font-size: 19px;
+  font-weight: 650;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+}
+
+.project-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.tech-stack {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.tech-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-speed);
+}
+.bento-card:hover .tech-icon {
+  transform: translateY(-2px) scale(1.1);
+}
+
+/* Grayscale filter for tech stack icons inside normal projects */
+.tech-icon svg, .tech-icon div {
+  filter: grayscale(1) brightness(0.85);
+  transition: filter 0.3s ease;
+}
+.bento-card:hover .tech-icon svg, .bento-card:hover .tech-icon div {
+  filter: grayscale(0) brightness(1); /* Lights up in full color on card hover! */
+}
+
+/* Framed Proportional Dashboard Previews - Monochrome style */
+.project-card-image {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  border-radius: 10px;
+  margin-top: auto;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  object-fit: contain;
+  background-color: rgba(2, 2, 2, 0.8);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  display: block;
+  
+  /* Filter images to monochrome, hover turns back to full color! */
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.4s ease;
+}
+.bento-card:hover .project-card-image {
+  filter: grayscale(0) contrast(1);
+}
+
+/* Spotlight Card Styling */
+.spotlight-card {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+.spotlight-content {
+  flex: 1;
+}
+
+.spotlight-subtitle {
+  color: var(--text-secondary);
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.spotlight-features {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.spotlight-features li {
+  margin-left: 20px;
+  margin-bottom: 6px;
+}
+
+.spotlight-image-container {
+  flex: 1.2;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background-color: rgba(2, 2, 2, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.spotlight-image-container img {
+  width: 100%;
+  height: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  
+  /* Monochrome by default */
+  filter: grayscale(1) contrast(1.05);
+}
+.spotlight-card:hover .spotlight-image-container img {
+  transform: scale(1.03);
+  filter: grayscale(0) contrast(1); /* Lights up in full color! */
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--text-secondary);
+  transition: color 0.2s, transform 0.2s;
+  z-index: 10;
+}
+.close-btn:hover {
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+/* Programming Skills & Databases Badges Styling */
+.skills-card {
+  justify-content: flex-start;
+}
+
+.skills-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.skills-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.skills-column-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding-bottom: 4px;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.01);
+  transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+}
+
+.skill-icon-wrap {
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.skill-item svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+}
+
+/* Grayscale filters for all skill icons by default, restored to color on hover */
+.skill-item svg, .skill-icon-wrap {
+  filter: grayscale(1) brightness(0.85);
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.skill-item:hover svg, .skill-item:hover .skill-icon-wrap {
+  filter: grayscale(0) brightness(1); /* Restore vibrant branding colors on badge hover! */
+}
+
+/* Repos Grid & Cards Section */
+.repos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.repo-card {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  height: 180px;
+  justify-content: space-between;
+  padding: 20px !important;
+  background: rgba(12, 12, 12, 0.3);
+  border-color: rgba(255, 255, 255, 0.02);
+}
+
+.repo-card::before {
+  --accent-color: var(--accent-silver);
+}
+
+.repo-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Sleek Floating Stark White Toast Notification */
+.toast-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 550;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 255, 255, 0.05);
+  z-index: 9999;
+  animation: fade-in-out 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in-out {
+  0% { opacity: 0; transform: translateY(20px); }
+  15% { opacity: 1; transform: translateY(0); }
+  85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 32px 24px;
+  }
+  
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .col-span-3 {
+    grid-column: span 2;
+  }
+  
+  .row-span-2 {
+    grid-row: span 1;
+  }
+  
+  .spotlight-card {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  
+  .col-span-2, .col-span-3, .col-span-4 {
+    grid-column: span 1;
+  }
+  
+  .main-content {
+    padding: 24px;
+    width: 100%;
+  }
+}
